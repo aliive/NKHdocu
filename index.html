@@ -162,7 +162,7 @@ function qh(q){
   if(!q.ty) b=q.sm?`<input type="text" name="${q.id}" aria-label="پاسخ">`:`<textarea name="${q.id}" aria-label="پاسخ"></textarea>`;
   else if(q.ty=="m"||q.ty=="r"){b=`<div class="opts">${q.o.map(o=>opt(q.ty=="m"?"checkbox":"radio",q.id,o,o)).join("")}</div>`;
     if(q.x) b+=`<input class="other" type="text" name="${q.id}_o" placeholder="${esc(q.xl||"سایر موارد / توضیح")}">`;}
-  else if(q.ty=="s") b=q.o.map((p,i)=>`<div class="scale"><span class="l">${esc(p[0])}</span><div class="dots">${[1,2,3,4,5].map(v=>opt("radio",q.id+"_"+i,v,fa(v))).join("")}</div><span class="l">${esc(p[1])}</span></div>`).join("");
+  else if(q.ty=="s") b=q.o.map((p,i)=>`<div class="scale"><span class="l">${esc(p[0])}</span><div class="dots">${[1,2,3,4,5].map(v=>opt("radio",q.id+"_"+i,p[0]+" (۱) تا "+p[1]+" (۵): "+fa(v),fa(v))).join("")}</div><span class="l">${esc(p[1])}</span></div>`).join("");
   else if(q.ty=="w") b=`<div class="words">${[1,2,3].map(i=>`<input type="text" name="${q.id}_${i}" aria-label="واژه ${fa(i)}">`).join("")}</div>`;
   else if(q.ty=="c") b=[1,2,3].map(i=>`<div class="comp"><b>رقیب ${fa(i)}</b><input type="text" name="${q.id}_${i}n" placeholder="نام مجموعه و آدرس اینستاگرام یا سایت"><input type="text" name="${q.id}_${i}s" placeholder="نقاط قوت"><input type="text" name="${q.id}_${i}w" placeholder="نقاط ضعف"></div>`).join("");
   return `<div class="q" data-q="${q.id}">${head}${b}</div>`;
