@@ -5,14 +5,21 @@
 - This form gathers input from the company's managers (vision, positioning, competitors, customers, visual identity, website, social media, budget) before the brand guide and website requirements get written.
 - The managers aren't technical, so the wording is simple formal Persian, and most questions are choice-based with examples.
 
+## Brand structure (Dec 2026)
+- The website and brand guide are for **Novin Khodro (نوین خودرو)**, a new parent brand. The team building it is the company's in-house team.
+- Under it: **Arian Novin Asia** (arianovinasia.com, includes Lucano: lucano710.com) and **Shanderman Motor** (shandermanmotor.ir). A third branch is not decided yet.
+- What Novin Khodro itself will do is not yet defined; section 1 of the form asks the managers.
+- Don't ask managers things the in-house team already knows (current logo, existing sites/pages) or decides itself (content strategy, platforms, what not to post).
+- The owner wants proposed question changes shown for approval before they go on the page.
+
 ## Files
-- `index.html`: a standalone form that runs on GitHub Pages. It's RTL Persian and uses the Vazirmatn font (Google Fonts), dark luxury style. 37 questions in 7 sections. Drafts are kept in localStorage. "ثبت نهایی" POSTs the answers to Google Apps Script. "کپی همه پاسخ‌ها" copies the answers as text.
+- `index.html`: a standalone form that runs on GitHub Pages. It's RTL Persian and uses the Vazirmatn font (Google Fonts), dark luxury style. 30 questions in 7 sections. Drafts are kept in localStorage. "ثبت نهایی" POSTs the answers to Google Apps Script. "کپی همه پاسخ‌ها" copies the answers as text.
 - `Code.gs`: a Google Apps Script web app that writes each submission as one row in a Google Sheet. The first submission also writes the header row (the question texts).
 - `claude-version.html`: the original version that runs as an artifact on claude.ai and saves through the claude.ai `db` capability (it has an owner-only responses panel). It's here for reference only and doesn't run outside claude.ai.
 
 ## How it works
 - The questions live in the `S` array inside the script. Each question has: `id`, `t` (text), `h` (hint), `ty` (none = textarea, `m` = multi-select, `r` = single-select, `s` = 5-point scale, `w` = three words, `c` = three competitors), `o` (options), `x` (an "other" field), `xl` (the "other" field's label), `sm` (single-line input).
-- `allRows(collect())` returns 37 `[question, answer]` pairs. That's what gets sent to the script and becomes the sheet's columns. Changing the order or the number of questions changes the column order, so after a change start a new sheet (or clear the header row).
+- `allRows(collect())` returns 30 `[question, answer]` pairs. That's what gets sent to the script and becomes the sheet's columns. Changing the order or the number of questions changes the column order, so after a change start a new sheet (or clear the header row).
 - The request is sent with `mode: "no-cors"` and `Content-Type: text/plain`, so the browser can't read the script's response. Success is assumed whenever `fetch` doesn't throw.
 
 ## Remaining tasks
