@@ -87,10 +87,6 @@ textarea:focus,input:focus{outline:2px solid var(--acc2);outline-offset:1px;bord
 @media(max-width:600px){.scale{grid-template-columns:1fr 1fr}.scale .dots{grid-column:1/-1;order:3}.words{grid-template-columns:1fr}}
 </style>
 <main>
-  <div class="who">
-    <label class="t" for="name">نام و سمت شما</label>
-    <input type="text" id="name" placeholder="مثلاً: مدیر داخلی">
-  </div>
   <div id="form"></div>
 </main>
 
@@ -187,7 +183,7 @@ function apply(a){root.querySelectorAll("main input,main textarea").forEach(el=>
   else if(el.type=="radio")el.checked=v==el.value;else el.value=typeof v=="string"?v:""})}
 function progress(a){const done=all.filter(q=>Object.keys(a).some(k=>k==q.id||k.startsWith(q.id+"_"))).length;
   document.getElementById("count").textContent=fa(done)+" از "+fa(all.length);document.getElementById("fill").style.width=(done/all.length*100)+"%"}
-const nameEl=document.getElementById("name");
+const nameEl={value:""};
 let db=null,ref=null,submitted=false,timer=null,busy=false,again=false;
 function local(save){try{if(save)localStorage.setItem("brandq",JSON.stringify(save));else return JSON.parse(localStorage.getItem("brandq")||"null")}catch(e){return null}}
 function save(){const a=collect();progress(a);local({name:nameEl.value.trim(),answers:a,submitted,updated:Date.now()});st.textContent="پیش‌نویس ذخیره شد"}
@@ -203,7 +199,7 @@ document.getElementById("submit").addEventListener("click",async e=>{const btn=e
     submitted=true;save();msg.textContent="پاسخ‌ها با موفقیت ارسال شد. سپاسگزاریم.";}
   catch(err){msg.textContent="ارسال انجام نشد. اتصال اینترنت را بررسی کنید یا با دکمه «کپی همه پاسخ‌ها» متن را برای تیم بفرستید.";}
   btn.disabled=false});
-document.getElementById("copy").addEventListener("click",async()=>{const a=collect();let i=0,out="نام و سمت: "+(nameEl.value||"-")+"\n\n";
+document.getElementById("copy").addEventListener("click",async()=>{const a=collect();let i=0,out="";
   S.forEach((s,si)=>{out+="— "+fa(si+1)+". "+s.t+"\n";s.q.forEach(q=>{i++;const parts=Object.keys(a).filter(k=>k==q.id||k.startsWith(q.id+"_")).map(k=>[].concat(a[k]).join("، "));
     out+=fa(i)+". "+q.t+"\n"+(parts.length?parts.join(" | "):"-")+"\n\n"})});
   try{await navigator.clipboard.writeText(out);msg.textContent="همه پاسخ‌ها کپی شد."}catch(e){msg.textContent="کپی انجام نشد؛ مرورگر اجازه نداد."}});
