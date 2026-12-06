@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پرسشنامه شناخت مجموعه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: آرام، رسمی، لوکس؛ مثل کاتالوگ یک شوروم خودروی لوکس
+   IDEA: برگه سفارش و کاتالوگ چاپی یک نمایشگاه خودرو در شب
+   PICTURE: خود فرم؛ هدر ساده و تیره
+   COLOUR and TYPE: گرافیتی تیره، نقره‌ای، یک قرمز تیره برای تأکید؛ Vazirmatn
+   LAYOUT: هدر تصویری تمام‌عرض، سپس فرم در یک ستون آرام با نوار پیشرفت */
+:root{color-scheme:dark;--bg:#0d0e10;--panel:#15171a;--line:#2a2d32;--ink:#eceae6;--mute:#9a9ea5;--steel:#c9ccd1;--acc:#b3262e;--acc2:#e0444c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.3;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#24272c 0%,#0d0e10 70%);padding:clamp(36px,6vw,72px) max(5vw,16px) clamp(32px,5vw,56px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-in{max-width:760px;margin:0 auto;display:grid;gap:8px}
+.brandline{font-size:13px;color:var(--steel);letter-spacing:0}
+.hero h1{font-size:clamp(28px,4.4vw,46px)}
+.hero p{margin:4px 0 0;color:var(--mute);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px;color:var(--steel)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc2)}
+</style>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brandline">تیم برند، وبسایت و شبکه‌های اجتماعی</div>
+    <h1>پرسشنامه شناخت مجموعه</h1>
+    <p>این پرسشنامه برای شناخت بهتر مجموعه و اهداف شما در طراحی هویت بصری، وبسایت و شبکه‌های اجتماعی تهیه شده است. پاسخ به هیچ سؤالی الزامی نیست؛ هر جا پاسخی به ذهنتان نرسید، می‌توانید از آن عبور کنید.</p>
+    <div class="meta"><span>حدود ۲۵ دقیقه</span><span>۷ بخش، ۴۰ سؤال</span><span>پیش‌نویس در همین مرورگر می‌ماند</span></div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(13,14,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute)}
+.track{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+#status{white-space:nowrap}
+.secnav{display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 10px}
+.secnav a{flex:none;font-size:13px;color:var(--steel);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:20px}
+.secnav a:hover{border-color:var(--steel)}
+</style>
+<div class="bar">
+  <div class="bar-in"><span id="count">۰ از ۴۰</span><div class="track"><div class="fill" id="fill"></div></div><span id="status">در حال اتصال…</span></div>
+  <nav class="secnav" id="secnav"></nav>
+</div>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 40px}
+.who{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;margin-bottom:28px}
+section.sec{margin-top:44px;scroll-margin-top:110px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px}
+.sec-n{color:var(--acc2);font-weight:800;font-size:15px}
+.sec-h h2{font-size:clamp(20px,2.6vw,26px)}
+.q{padding:20px 0;border-bottom:1px solid #1d1f23}
+.q label.t,.q .t{display:block;font-weight:500;margin-bottom:4px}
+.q .num{color:var(--mute);margin-left:6px;font-weight:400}
+.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+textarea,input[type=text]{width:100%;font:16px/1.7 inherit;font-family:inherit;color:var(--ink);background:#101114;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--acc2);outline-offset:1px;border-color:transparent}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#101114;cursor:pointer;font-size:15px;transition:border-color .15s,background .15s}
+.opt input:checked+span{border-color:var(--acc2);background:#2a1214;color:#fff}
+.opt input:focus-visible+span{outline:2px solid var(--acc2);outline-offset:2px}
+.other{margin-top:4px}
+.scale{display:grid;grid-template-columns:7em minmax(0,1fr) 7em;align-items:center;gap:10px;margin:10px 0}
+.scale .l{font-size:14px;color:var(--steel)}.scale .l:last-child{text-align:left}
+.dots{display:flex;justify-content:space-between;gap:4px}
+.dots .opt span{min-width:44px;justify-content:center;padding:8px 0}
+.comp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;margin-top:10px}
+.comp b{font-size:14px;color:var(--steel)}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.scale{grid-template-columns:1fr 1fr}.scale .dots{grid-column:1/-1;order:3}.words{grid-template-columns:1fr}}
+</style>
+<main>
+  <div class="who">
+    <label class="t" for="name">نام و سمت شما</label>
+    <input type="text" id="name" placeholder="مثلاً: مدیر داخلی">
+  </div>
+  <div id="form"></div>
+</main>
+
+<style>
+.end{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+.end-box{background:linear-gradient(160deg,#1c1f23,#121316);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
+.end-box h3{font-size:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;min-height:44px;padding:8px 20px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:#101114;color:var(--ink)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:hover{filter:brightness(1.15)}button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+#msg{color:var(--steel);font-size:14px;min-height:1.5em}
+</style>
+<div class="end">
+  <div class="end-box">
+    <h3>از وقتی که گذاشتید سپاسگزاریم</h3>
+    <p class="hint" style="margin:0">پیش‌نویس پاسخ‌ها در همین مرورگر نگه داشته می‌شود. هر زمان که کار تمام شد، دکمه ثبت نهایی را بزنید تا پاسخ‌ها برای تیم ارسال شود.</p>
+    <div class="btns"><button class="pri" id="submit">ثبت نهایی پاسخ‌ها</button><button id="copy">کپی همه پاسخ‌ها</button></div>
+    <div id="msg" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+{
+// Paste your Google Apps Script Web app URL here
+const SCRIPT_URL="PASTE_YOUR_SCRIPT_URL_HERE";
+const S=[
+{t:"معرفی مجموعه",q:[
+ {id:"q1",t:"اگر بخواهید مجموعه را در یک یا دو جمله به فردی ناآشنا معرفی کنید، چه می‌گویید؟"},
+ {id:"q2",t:"مجموعه از چه سالی فعالیت خود را آغاز کرده و انگیزه راه‌اندازی آن چه بوده است؟"},
+ {id:"q3",t:"آیا خودروهای یک برند خاص را عرضه می‌کنید یا خودروهای برندهای مختلف را؟",h:"در صورتی که نماینده رسمی برندی هستید، نام آن را ذکر کنید."},
+ {id:"q4",t:"بیشترین فروش شما مربوط به چه خودروهایی است؟",h:"برندها و محدوده تقریبی قیمت"},
+ {id:"q5",ty:"m",t:"علاوه بر فروش خودرو، چه خدمات دیگری به مشتریان ارائه می‌دهید؟",o:["فروش اقساطی","معاوضه","گارانتی","خدمات پس از فروش","سفارش خودرو از خارج"],x:1},
+ {id:"q6",t:"دو تا سه سال آینده، مجموعه را در چه جایگاهی می‌بینید؟",h:"مانند افتتاح شعبه جدید، افزایش فروش، شناخته‌شده‌ترین نمایشگاه شهر"}]},
+{t:"جایگاه مجموعه و رقبا",q:[
+ {id:"q7",t:"به نظر شما، چرا مشتری باید از مجموعه شما خرید کند و نه از نمایشگاه‌های دیگر؟"},
+ {id:"q8",t:"مشتریان پس از خرید معمولاً از چه مواردی ابراز رضایت می‌کنند؟"},
+ {id:"q9",t:"به نظر خودتان، نقاط ضعف مجموعه چیست؟ چه مواردی هنوز در سطح مطلوب نیست؟",h:"مانند تنوع خودرو، دیده‌شدن در فضای مجازی، موقعیت نمایشگاه، پیگیری مشتریان"},
+ {id:"q10",t:"آیا مشتریانی بوده‌اند که مراجعه کرده‌اند اما خرید نکرده‌اند؟ به نظر شما دلیل آن چه بوده است؟"},
+ {id:"q11",ty:"m",t:"مایلید مشتری پس از خرید از مجموعه شما چه احساسی داشته باشد؟",o:["اطمینان خاطر","تجربه خدماتی در سطح بالا","انجام سریع و بی‌دردسر کار","احساس اعتبار و تشخص"],x:1},
+ {id:"q12",t:"آیا شعار یا جمله‌ای دارید که همواره به مشتریان منتقل می‌کنید؟"},
+ {id:"q13",ty:"c",t:"سه رقیب اصلی خود را نام ببرید و نقاط قوت و ضعف هر یک را بنویسید."},
+ {id:"q14",ty:"w",t:"سه واژه بنویسید که مایلید مردم با شنیدن نام مجموعه به یاد آن بیفتند."},
+ {id:"q15",t:"چه برداشتی را به هیچ عنوان نمی‌خواهید مردم از مجموعه داشته باشند؟",h:"مانند گران‌فروش، سنتی، غیرحرفه‌ای"}]},
+{t:"مشتریان",q:[
+ {id:"q16",t:"مشتریان شما معمولاً چه کسانی هستند؟",h:"بازه سنی، شغل، شهر یا منطقه محل سکونت"},
+ {id:"q17",t:"مشتریان فعلی بیشتر از چه طریقی با مجموعه آشنا شده‌اند؟",h:"لطفاً از بیشترین به کمترین مرتب کنید؛ مانند معرفی آشنایان، اینستاگرام، سایت‌هایی مانند دیوار و باما، مشاهده نمایشگاه از خیابان"},
+ {id:"q18",ty:"m",t:"مشتریان هنگام خرید معمولاً نگران چه مواردی هستند؟",o:["اصالت خودرو","قیمت","سند و مدارک","زمان تحویل","وضعیت فنی و کارکرد"],x:1}]},
+{t:"هویت بصری",q:[
+ {id:"q19",ty:"r",t:"نام مجموعه در لوگو و تابلو به چه زبانی نوشته شود؟",o:["فارسی","انگلیسی","هر دو"]},
+ {id:"q20",ty:"r",t:"از ظاهر فعلی مجموعه (لوگو، رنگ‌ها، تابلو) چقدر رضایت دارید؟",o:["کاملاً راضی هستم و فقط یکدست‌سازی لازم است","لوگو حفظ شود اما سایر موارد بهبود یابد","مایل به تغییر کامل هستم"]},
+ {id:"q21",ty:"m",t:"کدام یک از موارد زیر را در حال حاضر دارید؟",o:["لوگو","تابلوی نمایشگاه","کارت ویزیت","سربرگ و پاکت","لباس فرم","کاتالوگ یا بروشور","قاب پلاک","قالب پست‌های شبکه‌های اجتماعی"],x:1,xl:"فایل‌های این موارد نزد چه کسی است؟"},
+ {id:"q22",t:"رنگ‌های فعلی مجموعه چیست؟ چه رنگ‌هایی را می‌پسندید و چه رنگ‌هایی را به هیچ عنوان نمی‌خواهید؟"},
+ {id:"q23",ty:"s",t:"در هر یک از موارد زیر، ظاهر مجموعه به کدام سمت نزدیک‌تر باشد؟",o:[["ساده و خلوت","پرجزئیات و چشمگیر"],["تیره","روشن"],["کلاسیک","مدرن"],["رسمی","صمیمی"]]},
+ {id:"q24",t:"برندی (در هر حوزه‌ای، نه لزوماً خودرو) هست که ظاهر آن را بپسندید؟",h:"نام ببرید و بنویسید چه چیز آن برایتان جذاب است."},
+ {id:"q25",ty:"r",t:"هنگامی که لوگوی مجموعه در کنار لوگوی برندهای خودرو (مانند بنز یا تویوتا) قرار می‌گیرد، کدام باید برجسته‌تر باشد؟",o:["لوگوی مجموعه","لوگوی برند خودرو","هر دو به یک اندازه"]},
+ {id:"q26",ty:"m",t:"عکس‌های خودروها در سایت و شبکه‌های اجتماعی چه حال‌وهوایی داشته باشند؟",o:["استودیویی و تمیز","فضای باز و طبیعت","شهری و شبانه"],x:1}]},
+{t:"وبسایت",q:[
+ {id:"q27",ty:"m",t:"مهم‌ترین هدف شما از وبسایت چیست؟",o:["جذب مشتری جدید و دریافت تماس","نمایش خودروهای موجود","افزایش اعتبار مجموعه"],x:1},
+ {id:"q28",ty:"m",t:"مایلید بازدیدکننده سایت در نهایت چه اقدامی انجام دهد؟",o:["تماس تلفنی","تکمیل فرم درخواست","مراجعه حضوری","پیام در واتساپ یا تلگرام"],x:1},
+ {id:"q29",ty:"r",t:"قیمت خودروها در سایت چگونه نمایش داده شود؟",o:["قیمت نمایش داده شود","«برای اطلاع از قیمت تماس بگیرید»","بسته به خودرو متفاوت باشد"]},
+ {id:"q30",t:"آیا وبسایتی (ایرانی یا خارجی) دیده‌اید که مورد پسندتان باشد؟",h:"آدرس آن را بنویسید و توضیح دهید چه چیز آن را می‌پسندید."},
+ {id:"q31",ty:"r",t:"وبسایت به چه زبانی باشد؟",o:["فقط فارسی","فارسی و انگلیسی"]},
+ {id:"q32",t:"آیا پیش‌تر وبسایتی داشته‌اید؟ در صورت مثبت بودن پاسخ، آدرس آن را بنویسید.",sm:1}]},
+{t:"شبکه‌های اجتماعی",q:[
+ {id:"q33",t:"در حال حاضر در کدام شبکه‌های اجتماعی صفحه دارید؟ آدرس هر کدام را بنویسید."},
+ {id:"q34",ty:"m",t:"در آینده مایلید در کدام شبکه‌ها فعال باشید؟",o:["اینستاگرام","تلگرام","یوتیوب","آپارات","لینکدین","واتساپ بیزینس","روبیکا","ایتا"],x:1,xl:"اولویت شما کدام است؟"},
+ {id:"q35",ty:"m",t:"مایلید چه نوع محتوایی در شبکه‌های اجتماعی منتشر شود؟",o:["معرفی خودروها","ویدیوی تست رانندگی","لحظه تحویل خودرو به مشتری","پشت صحنه نمایشگاه","نکات خرید خودرو"],x:1},
+ {id:"q36",ty:"r",t:"آیا خودتان یا یکی از همکاران تمایل به حضور در مقابل دوربین دارید؟",o:["بله","خیر","هنوز مطمئن نیستم"]},
+ {id:"q37",t:"در حال حاضر عکس و فیلم خودروها توسط چه کسی و به چه شکلی تهیه می‌شود؟ آیا فضای مناسبی برای عکاسی در اختیار دارید؟"},
+ {id:"q38",ty:"r",t:"با تبلیغات پولی موافقید؟",h:"مانند تبلیغات در اینستاگرام یا همکاری با اینفلوئنسرها",o:["بله","خیر","مایلم بیشتر بدانم"]}]},
+{t:"بودجه و ارزیابی نتیجه",q:[
+ {id:"q39",t:"چه بودجه تقریبی برای وبسایت، تبلیغات و تولید محتوا در نظر دارید؟",sm:1},
+ {id:"q40",ty:"m",t:"شش ماه آینده، چه نتیجه‌ای حاصل شود تا این پروژه را موفق بدانید؟",o:["افزایش تماس‌ها","افزایش فروش","افزایش دنبال‌کننده","شناخته‌شدن بیشتر"],x:1}]}
+];
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n=0;const all=[];
+const opt=(type,name,val,lab)=>`<label class="opt"><input type="${type}" name="${name}" value="${esc(val)}"><span>${esc(lab)}</span></label>`;
+function qh(q){
+  n++;all.push(q);const head=`<div class="t"><span class="num">${fa(n)}.</span>${esc(q.t)}</div>${q.h?`<p class="hint">${esc(q.h)}</p>`:""}`;
+  let b="";
+  if(!q.ty) b=q.sm?`<input type="text" name="${q.id}" aria-label="پاسخ">`:`<textarea name="${q.id}" aria-label="پاسخ"></textarea>`;
+  else if(q.ty=="m"||q.ty=="r"){b=`<div class="opts">${q.o.map(o=>opt(q.ty=="m"?"checkbox":"radio",q.id,o,o)).join("")}</div>`;
+    if(q.x) b+=`<input class="other" type="text" name="${q.id}_o" placeholder="${esc(q.xl||"سایر موارد / توضیح")}">`;}
+  else if(q.ty=="s") b=q.o.map((p,i)=>`<div class="scale"><span class="l">${esc(p[0])}</span><div class="dots">${[1,2,3,4,5].map(v=>opt("radio",q.id+"_"+i,v,fa(v))).join("")}</div><span class="l">${esc(p[1])}</span></div>`).join("");
+  else if(q.ty=="w") b=`<div class="words">${[1,2,3].map(i=>`<input type="text" name="${q.id}_${i}" aria-label="واژه ${fa(i)}">`).join("")}</div>`;
+  else if(q.ty=="c") b=[1,2,3].map(i=>`<div class="comp"><b>رقیب ${fa(i)}</b><input type="text" name="${q.id}_${i}n" placeholder="نام مجموعه و آدرس اینستاگرام یا سایت"><input type="text" name="${q.id}_${i}s" placeholder="نقاط قوت"><input type="text" name="${q.id}_${i}w" placeholder="نقاط ضعف"></div>`).join("");
+  return `<div class="q" data-q="${q.id}">${head}${b}</div>`;
+}
+document.getElementById("form").innerHTML=S.map((s,i)=>`<section class="sec" id="s${i+1}"><div class="sec-h"><span class="sec-n">${fa(i+1)}</span><h2>${esc(s.t)}</h2></div>${s.q.map(qh).join("")}</section>`).join("");
+document.getElementById("secnav").innerHTML=S.map((s,i)=>`<a href="#s${i+1}">${fa(i+1)}. ${esc(s.t)}</a>`).join("");
+
+
+function rows(a){let i=0;const r=[];S.forEach(s=>s.q.forEach(q=>{i++;const p=Object.keys(a||{}).filter(k=>k==q.id||k.startsWith(q.id+"_")).map(k=>[].concat(a[k]).join("، "));if(p.length)r.push([fa(i)+". "+q.t,p.join(" | ")])}));return r}
+function allRows(a){let i=0;const r=[];S.forEach(s=>s.q.forEach(q=>{i++;const p=Object.keys(a).filter(k=>k==q.id||k.startsWith(q.id+"_")).map(k=>[].concat(a[k]).join("، "));r.push([fa(i)+". "+q.t,p.join(" | ")])}));return r}
+const root=document.body,st=document.getElementById("status"),msg=document.getElementById("msg");
+function collect(){const a={};root.querySelectorAll("main input,main textarea").forEach(el=>{if(el.id=="name")return;
+  if(el.type=="checkbox"){if(el.checked)(a[el.name]=a[el.name]||[]).push(el.value)}
+  else if(el.type=="radio"){if(el.checked)a[el.name]=el.value}
+  else if(el.value.trim())a[el.name]=el.value});return a}
+function apply(a){root.querySelectorAll("main input,main textarea").forEach(el=>{if(el.id=="name")return;const v=a[el.name];
+  if(el.type=="checkbox")el.checked=Array.isArray(v)&&v.includes(el.value);
+  else if(el.type=="radio")el.checked=v==el.value;else el.value=typeof v=="string"?v:""})}
+function progress(a){const done=all.filter(q=>Object.keys(a).some(k=>k==q.id||k.startsWith(q.id+"_"))).length;
+  document.getElementById("count").textContent=fa(done)+" از "+fa(all.length);document.getElementById("fill").style.width=(done/all.length*100)+"%"}
+const nameEl=document.getElementById("name");
+let db=null,ref=null,submitted=false,timer=null,busy=false,again=false;
+function local(save){try{if(save)localStorage.setItem("brandq",JSON.stringify(save));else return JSON.parse(localStorage.getItem("brandq")||"null")}catch(e){return null}}
+function save(){const a=collect();progress(a);local({name:nameEl.value.trim(),answers:a,submitted,updated:Date.now()});st.textContent="پیش‌نویس ذخیره شد"}
+const later=()=>{clearTimeout(timer);st.textContent="تغییرات ذخیره‌نشده";timer=setTimeout(save,1200)};
+root.addEventListener("input",e=>{if(e.target.closest("main"))later()});
+root.addEventListener("change",e=>{if(e.target.closest("main"))later()});
+const draft=local();if(draft){nameEl.value=draft.name||"";apply(draft.answers||{});progress(draft.answers||{})}
+st.textContent="آماده";
+document.getElementById("submit").addEventListener("click",async e=>{const btn=e.currentTarget;
+  if(SCRIPT_URL.indexOf("https://")!==0){msg.textContent="آدرس ذخیره‌سازی هنوز تنظیم نشده است؛ لطفاً با دکمه «کپی همه پاسخ‌ها» متن را برای تیم بفرستید.";return}
+  btn.disabled=true;msg.textContent="در حال ارسال…";
+  try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:nameEl.value.trim(),answers:allRows(collect())})});
+    submitted=true;save();msg.textContent="پاسخ‌ها با موفقیت ارسال شد. سپاسگزاریم.";}
+  catch(err){msg.textContent="ارسال انجام نشد. اتصال اینترنت را بررسی کنید یا با دکمه «کپی همه پاسخ‌ها» متن را برای تیم بفرستید.";}
+  btn.disabled=false});
+document.getElementById("copy").addEventListener("click",async()=>{const a=collect();let i=0,out="نام و سمت: "+(nameEl.value||"-")+"\n\n";
+  S.forEach((s,si)=>{out+="— "+fa(si+1)+". "+s.t+"\n";s.q.forEach(q=>{i++;const parts=Object.keys(a).filter(k=>k==q.id||k.startsWith(q.id+"_")).map(k=>[].concat(a[k]).join("، "));
+    out+=fa(i)+". "+q.t+"\n"+(parts.length?parts.join(" | "):"-")+"\n\n"})});
+  try{await navigator.clipboard.writeText(out);msg.textContent="همه پاسخ‌ها کپی شد."}catch(e){msg.textContent="کپی انجام نشد؛ مرورگر اجازه نداد."}});
+}
+</script>
+</body>
+</html>

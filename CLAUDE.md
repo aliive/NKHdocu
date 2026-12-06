@@ -1,0 +1,27 @@
+# Questionnaire form for a luxury car dealership
+
+## Context
+- Client: a multi-brand luxury car importer/dealership in Iran (sells Lucano, Toyota, Mercedes-Benz and others). The team is building its brand identity, website and social media.
+- This form gathers input from the company's managers (vision, positioning, competitors, customers, visual identity, website, social media, budget) before the brand guide and website requirements get written.
+- The managers aren't technical, so the wording is simple formal Persian, and most questions are choice-based with examples.
+
+## Files
+- `index.html`: a standalone form that runs on GitHub Pages. It's RTL Persian and uses the Vazirmatn font (Google Fonts), dark luxury style. 40 questions in 7 sections. Drafts are kept in localStorage. "ثبت نهایی" POSTs the answers to Google Apps Script. "کپی همه پاسخ‌ها" copies the answers as text.
+- `Code.gs`: a Google Apps Script web app that writes each submission as one row in a Google Sheet. The first submission also writes the header row (the question texts).
+- `claude-version.html`: the original version that runs as an artifact on claude.ai and saves through the claude.ai `db` capability (it has an owner-only responses panel). It's here for reference only and doesn't run outside claude.ai.
+
+## How it works
+- The questions live in the `S` array inside the script. Each question has: `id`, `t` (text), `h` (hint), `ty` (none = textarea, `m` = multi-select, `r` = single-select, `s` = 5-point scale, `w` = three words, `c` = three competitors), `o` (options), `x` (an "other" field), `xl` (the "other" field's label), `sm` (single-line input).
+- `allRows(collect())` returns 40 `[question, answer]` pairs. That's what gets sent to the script and becomes the sheet's columns. Changing the order or the number of questions changes the column order, so after a change start a new sheet (or clear the header row).
+- The request is sent with `mode: "no-cors"` and `Content-Type: text/plain`, so the browser can't read the script's response. Success is assumed whenever `fetch` doesn't throw.
+
+## Remaining tasks
+1. Deploy `Code.gs` in Apps Script as a Web app (Execute as: Me, Access: Anyone) and put the resulting URL in `SCRIPT_URL` at the top of the script in `index.html`.
+2. Create a GitHub repo, push `index.html`, and turn on GitHub Pages (main branch, root).
+3. End-to-end test: submit once and check that a row was added to the sheet.
+4. Test from Iran without a VPN: Google services and github.io may be restricted. If they don't work, the fallback is hosting on the company's own server with a simple endpoint (e.g. PHP that writes CSV, or a small Node service).
+5. Restyle to match the reference site shandermanmotor.ir. Its colors and fonts are unknown so far; the current style is a guess.
+
+## Notes
+- Every value that comes from users is placed into the DOM with textContent or `esc()`. Keep it that way.
+- No question is required (deliberately: non-technical managers abandon a form halfway when it is).
