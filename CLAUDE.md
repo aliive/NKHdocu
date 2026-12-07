@@ -8,6 +8,8 @@
 ## Brand structure (Dec 2026)
 - The website and brand guide are for **Novin Khodro (نوین خودرو)**, a new parent brand. The team building it is the company's in-house team.
 - Under it: **Arian Novin Asia** (arianovinasia.com, includes Lucano: lucano710.com) and **Shanderman Motor** (shandermanmotor.ir). A third branch is not decided yet.
+- Shanderman's About page lists five dealerships under it: Tiva Khodro, Persia Khodro, Artaban, Ilia, Diyar Khodro (the owner's sketch showed three; to confirm).
+- The Iranian sites block foreign IPs; review them from PDFs/screenshots the owner sends (stored in `docs/sites/`). Analyses: `docs/competitor-analysis.md` (foreign), `docs/own-sites-analysis.md` (subsidiaries).
 - What Novin Khodro itself will do is not yet defined; section 1 of the form asks the managers.
 - Don't ask managers things the in-house team already knows (current logo, existing sites/pages) or decides itself (content strategy, platforms, what not to post).
 - The owner wants proposed question changes shown for approval before they go on the page.
