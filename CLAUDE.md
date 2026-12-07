@@ -35,3 +35,4 @@
 - Every value that comes from users is placed into the DOM with textContent or `esc()`. Keep it that way.
 - No question is required (deliberately: non-technical managers abandon a form halfway when it is).
 - Decision (Dec 2026): the owner reviewed Arian Novin Asia and Lucano sites and judged them not worth analysing; work focuses on the Shanderman site.
+- Decision (Dec 2026): next work is fixing the Shanderman site (Novin-vs-Shanderman structure still undecided). Step 1 is getting the source code and hosting access. Iranian servers are unreachable from Claude's cloud environment, so code must come as an upload or a **private** GitHub repo (never this public repo); credentials never go in chat or a repo.
